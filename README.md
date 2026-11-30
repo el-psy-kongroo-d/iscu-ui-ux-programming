@@ -17,8 +17,9 @@
 | 11주차 | 접근성 (1차시) | [week11](week11/) · [테스트 페이지](week11/tests.html) | [배포 경로](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week11/) · [테스트 페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week11/tests.html) |
 | 12주차 | 상세 모달·FAQ 컴포넌트 | [기록](week12/README.md) · [코드](week12/) | [페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week12/) · [검사](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week12/tests.html) |
 | 13주차 | 작성 초안 복구·사용자 테스트 준비 | [기록](week13/README.md) · [관찰 양식](week13/USER_TEST_TEMPLATE.md) | [페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week13/) · [검사](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week13/tests.html) |
+| 14주차 | 사용성 개선 및 회귀 QA | [기록](week14/README.md) | [페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week14/) · [검사](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week14/tests.html) |
 
-9~11주차는 공개 강의 코드에 기존 중간시험의 데브플랜 주제를 적용한 구현입니다. LMS 상세 조건과 영상의 직접 대조는 미완료이며, 11주차는 공개 원본의 1차시 범위입니다. 12·13주차는 이후 LMS 상세 조건을 확인해 구현했으며, 13주차 실제 잠재 사용자 관찰과 수정 후 사용자 재검증은 미실시입니다. 사용자가 선택한 범위에 따라 빈 관찰 양식을 준비했습니다. 14주차는 보류합니다. 9~11주차의 제공 검사 페이지는 jsdom에서 실행했으며, 해당 주차의 실제 브라우저 화면 배치와 키보드 조작은 아직 검증하지 못했습니다. 12·13주차 검증은 각 README에 별도로 기록합니다.
+9~11주차는 공개 강의 코드에 기존 중간시험의 데브플랜 주제를 적용한 구현입니다. LMS 상세 조건과 영상의 직접 대조는 미완료이며, 11주차는 공개 원본의 1차시 범위입니다. 12·13주차는 이후 LMS 상세 조건을 확인해 구현했으며, 13주차 실제 잠재 사용자 관찰과 수정 후 사용자 재검증은 미실시입니다. 사용자가 선택한 범위에 따라 빈 관찰 양식을 준비했습니다. 14주차는 공개 강의 예제의 사용성 점검을 반영했습니다. 9~11주차의 제공 검사 페이지는 jsdom에서 실행했으며, 해당 주차의 실제 브라우저 화면 배치와 키보드 조작은 아직 검증하지 못했습니다. 12·13주차 검증은 각 README에 별도로 기록합니다.
 
 ## 기존 주차 원본 대조
 
