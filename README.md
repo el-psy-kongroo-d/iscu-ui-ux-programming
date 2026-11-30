@@ -15,8 +15,10 @@
 | 9주차 | 폼 UI 입력 경험 | [week9](week9/) · [테스트 페이지](week9/tests.html) | [배포 경로](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week9/) · [테스트 페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week9/tests.html) |
 | 10주차 | 내비게이션 정보 구조 | [week10](week10/) · [테스트 페이지](week10/tests.html) | [배포 경로](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week10/) · [테스트 페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week10/tests.html) |
 | 11주차 | 접근성 (1차시) | [week11](week11/) · [테스트 페이지](week11/tests.html) | [배포 경로](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week11/) · [테스트 페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week11/tests.html) |
+| 12주차 | 상세 모달·FAQ 컴포넌트 | [기록](week12/README.md) · [코드](week12/) | [페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week12/) · [검사](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week12/tests.html) |
+| 13주차 | 작성 초안 복구·사용자 테스트 준비 | [기록](week13/README.md) · [관찰 양식](week13/USER_TEST_TEMPLATE.md) | [페이지](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week13/) · [검사](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/week13/tests.html) |
 
-9~11주차는 공개 강의 코드에 기존 중간시험의 데브플랜 주제를 적용한 구현입니다. LMS 상세 조건과 영상의 직접 대조는 미완료이며, 11주차는 공개 원본의 1차시 범위입니다. 12~14주차는 LMS 콘텐츠 개발 중으로 작업을 보류합니다. 제공한 검사 페이지는 jsdom에서 실행했으며, 실제 브라우저 화면 배치와 키보드 조작은 아직 검증하지 못했습니다.
+9~11주차는 공개 강의 코드에 기존 중간시험의 데브플랜 주제를 적용한 구현입니다. LMS 상세 조건과 영상의 직접 대조는 미완료이며, 11주차는 공개 원본의 1차시 범위입니다. 12·13주차는 이후 LMS 상세 조건을 확인해 구현했으며, 13주차 실제 잠재 사용자 관찰과 수정 후 사용자 재검증은 미실시입니다. 사용자가 선택한 범위에 따라 빈 관찰 양식을 준비했습니다. 14주차는 보류합니다. 9~11주차의 제공 검사 페이지는 jsdom에서 실행했으며, 해당 주차의 실제 브라우저 화면 배치와 키보드 조작은 아직 검증하지 못했습니다. 12·13주차 검증은 각 README에 별도로 기록합니다.
 
 ## 기존 주차 원본 대조
 
@@ -59,6 +61,14 @@
 
 ## 로컬 실행과 확인
 
-저장소 루트에서 `python3 -m http.server 8000`을 실행한 뒤 `http://localhost:8000/week9/`, `/week10/`, `/week11/` 또는 각 주차의 `/tests.html`을 엽니다. JavaScript 구문은 `node --check week9/script.js`, `node --check week10/script.js`, `node --check week11/script.js`로 확인할 수 있습니다. 각 검사 페이지는 입력·저장·조회·취소와 주차별 동작의 통과·실패를 표시합니다. jsdom 검증과 실제 브라우저 검증은 구분합니다.
+저장소 루트에서 `python3 -m http.server 8000`을 실행한 뒤 `http://localhost:8000/week9/`, `/week10/`, `/week11/`, `/week12/`, `/week13/` 또는 각 주차의 `/tests.html`을 엽니다. JavaScript 구문은 `node --check week9/script.js`, `node --check week10/script.js`, `node --check week11/script.js`로 확인할 수 있습니다. 각 검사 페이지는 입력·저장·조회·취소와 주차별 동작의 통과·실패를 표시합니다. jsdom 검증과 실제 브라우저 검증은 구분합니다.
 
 GitHub Pages는 `main` 브랜치를 배포 원본으로 사용합니다. 위 주소는 배포 경로이며, 코드 푸시와 LMS 과제 제출은 별개입니다. LMS 제출은 진행하지 않았습니다.
+
+## 12·13주차 작업 범위
+
+12주차는 계획 상세 모달과 FAQ 두 종류의 UI 컴포넌트를 데브플랜 주제에 맞춰 구성합니다. 13주차는 같은 탭에서 새로고침해도 입력·선택·단계를 복구하도록 세션 초안을 보관하며, 재시작·최종 저장 성공 때 초안을 삭제합니다. 저장 계획은 주차별 `localStorage`, 초안은 13주차 `sessionStorage`로 분리합니다.
+
+13주차 README의 수정 전 재현과 수정 후 회귀 기록은 개발자 QA입니다. 실제 참여자의 행동·발화·동의·사진이나 전후 성과를 대신하지 않습니다. [사용자 테스트 양식](week13/USER_TEST_TEMPLATE.md)의 A~E 항목은 실제 잠재 사용자 1인의 T1·T2 관찰과 수정 후 재검증 뒤 채워야 합니다. LMS 제출은 진행하지 않았습니다.
+
+2026-11-27 검증: 12주차 27개·13주차 29개 검사 모두 jsdom 및 실제 Chrome에서 통과했습니다. 별도 DOM 회귀 48개와 기존 9~11주차 검사 65개도 통과했습니다. 실제 새로고침·초점 복귀·FAQ 키보드를 확인했고, 휴대폰·화면 읽기 프로그램은 미확인입니다. 이는 개발자 QA이며 실제 참여자 테스트 결과는 없습니다.
