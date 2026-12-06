@@ -15,6 +15,7 @@ const qnaOptions = document.querySelector("#qna-options");
 const qnaInputs = document.querySelectorAll('input[name="qna-count"]');
 const planList = document.querySelector("#plan-list");
 const emptyState = document.querySelector("#empty-state");
+const showAllPlans = document.querySelector("#show-all-plans");
 const planCount = document.querySelector("#plan-count");
 const archiveStatus = document.querySelector("#archive-status");
 const planDialog = document.querySelector("#plan-dialog");
@@ -449,6 +450,7 @@ function renderPlans() {
       ? "다른 상태를 선택해 보세요."
       : "첫 학습 계획을 만들면 이곳에서 다시 볼 수 있습니다.";
     emptyAction.hidden = filtered;
+    showAllPlans.hidden = !filtered || plans.length === 0;
   }
 
   planCount.textContent = String(visiblePlans.length);
@@ -497,6 +499,12 @@ filterButtons.forEach((button) => {
     });
     renderPlans();
   });
+});
+
+showAllPlans.addEventListener("click", () => {
+  const allFilter = document.querySelector('[data-filter="all"]');
+  allFilter.click();
+  allFilter.focus();
 });
 
 planList.addEventListener("click", (event) => {

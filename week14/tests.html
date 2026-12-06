@@ -56,7 +56,10 @@ frame.addEventListener('load',async()=>{try{
    check(activeFilter.getAttribute('aria-pressed')==='true'&&activeFilter.classList.contains('is-active')&&[...d.querySelectorAll('.plan-title')].some(x=>x.textContent==='필터 전환 확인'),'저장 성공 후 저장됨 필터와 새 계획 표시 동기화');
    const nextId=JSON.parse(w.localStorage.getItem('devplan-'+week+'-plans-v1')).find(x=>x.title==='필터 전환 확인').id;
    const nextCancel=[...d.querySelectorAll('button[data-action="toggle"]')].find(x=>x.dataset.id===nextId);nextCancel.focus();nextCancel.click();
-   check(d.activeElement===activeFilter,'저장됨 필터에서 마지막 카드 취소 후 필터로 초점 이동');d.querySelector('[data-filter="all"]').click();
+   check(d.activeElement===activeFilter,'저장됨 필터에서 마지막 카드 취소 후 필터로 초점 이동');const showAll=d.querySelector('#show-all-plans');
+   check(showAll&&!showAll.hidden,'빈 필터에 전체 계획 보기 표시');
+   showAll.click();
+   check(d.querySelector('[data-filter="all"]').getAttribute('aria-pressed')==='true'&&d.activeElement===d.querySelector('[data-filter="all"]')&&d.querySelectorAll('.plan-card').length===2,'전체 계획 보기로 두 카드와 필터 선택·초점 복구');
  }
  if(week==='week11'){
    const d2=frame.contentDocument,w2=frame.contentWindow;
