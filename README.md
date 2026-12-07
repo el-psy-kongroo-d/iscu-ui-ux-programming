@@ -1,5 +1,7 @@
 # UI·UX 프로그래밍
 
+**[기말 완성본 · 데브플랜](https://el-psy-kongroo-d.github.io/iscu-ui-ux-programming/final/)** · [소스와 수정 전후 화면](final/README.md)
+
 주차별 페이지와 작업 범위입니다. GitHub Pages 주소는 배포 경로이며, 로컬 파일이 현재 공개 배포와 일치하는지는 각 페이지에서 확인해 주세요.
 
 | 주차 | 내용 | 저장소 파일 | GitHub Pages |
