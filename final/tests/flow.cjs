@@ -7,6 +7,9 @@ const path = require('node:path');
 
 const url = process.env.SITE_URL || 'http://localhost:8164/final/';
 const evidence = process.env.EVIDENCE_DIR;
+const macWebKit = process.env.TEST_BROWSER === 'webkit' && process.platform === 'darwin';
+const nextControl = macWebKit ? 'Alt+Tab' : 'Tab';
+const previousControl = macWebKit ? 'Alt+Shift+Tab' : 'Shift+Tab';
 let browser;
 before(async () => { browser = process.env.TEST_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
   console.info('Browser:', browser.browserType().name(), browser.version()); });
@@ -105,7 +108,7 @@ test('390px에서 학습 조건 하단 버튼의 위아래 순서가 Tab 순서�
   await page.locator('#info-next').click();
   const prev = page.locator('#option-prev');
   const next = page.locator('#option-next');
-  await prev.press('Tab');
+  await prev.press(nextControl);
   assert.ok(await next.evaluate(el => el === document.activeElement));
   assert.ok((await prev.boundingBox()).y < (await next.boundingBox()).y, '이전 단계에서 다음 버튼으로 아래 방향으로 이동해야 합니다.');
 });
@@ -118,7 +121,7 @@ test('첫 화면부터 키보드로 오류를 고치고 복원한 초안을 저�
     const target = page.locator(selector);
     for (let step=0; step<40; step++) {
       if (await target.evaluate(el => el === document.activeElement)) return;
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(nextControl);
     }
     assert.fail('Tab 키로 도달하지 못한 요소 '+selector);
   }
@@ -157,7 +160,7 @@ test('첫 화면부터 키보드로 오류를 고치고 복원한 초안을 저�
   assert.match(await page.getByRole('dialog').innerText(),/60분/);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#open-saved-plan').evaluate(el=>el===document.activeElement),true);
-  await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press(nextControl); await page.keyboard.press(previousControl);
   assert.equal(await page.locator('#open-saved-plan').evaluate(el=>el===document.activeElement),true);
   await activate('.complete-actions a');
   assert.equal(await page.locator('.plan-title').innerText(),'CSS 그리드 복습');
@@ -166,4 +169,21 @@ test('첫 화면부터 키보드로 오류를 고치고 복원한 초안을 저�
   assert.equal(await page.locator('#presentation-title').inputValue(),'');
   assert.equal(await page.locator('.plan-title').innerText(),'CSS 그리드 복습');
   assert.deepEqual(errors,[]);
+});
+
+test('상세 닫기 직후 이동한 초점이 늦은 close 이벤트에 끌려가지 않는다', async t => {
+  const page = await visit(t, 390);
+  await enterPlan(page, '키보드 상세 조회');
+  await page.locator('#save-plan').click();
+  await page.locator('#open-saved-plan').click();
+  const destination = await page.evaluate(async () => {
+    const dialog = document.querySelector('#plan-dialog');
+    const nextLink = document.querySelector('.complete-actions a');
+    const closed = new Promise(resolve => dialog.addEventListener('close', resolve, {once: true}));
+    document.querySelector('#dialog-done').click();
+    nextLink.focus();
+    await closed;
+    return document.activeElement === nextLink;
+  });
+  assert.ok(destination, '상세를 닫고 다음 링크로 이동한 사용자의 초점을 유지해야 합니다.');
 });

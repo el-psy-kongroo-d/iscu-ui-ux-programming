@@ -22,7 +22,6 @@ const planDialog = document.querySelector("#plan-dialog");
 const draftStatus = document.querySelector("#draft-status");
 const draftRestart = document.querySelector("#draft-restart");
 const openSavedPlan = document.querySelector("#open-saved-plan");
-let dialogOpener = null;
 
 const navLinks = document.querySelectorAll(".main-nav a");
 
@@ -511,7 +510,7 @@ showAllPlans.addEventListener("click", () => {
 });
 
 function openPlanDetails(plan, opener) {
-  dialogOpener = opener;
+  opener.focus({ preventScroll: true });
   document.querySelector("#dialog-title").textContent = plan.title;
   document.querySelector("#dialog-status").textContent = plan.cancelled ? "취소된 계획입니다." : "저장된 계획입니다.";
   document.querySelector("#dialog-nickname").textContent = plan.nickname || "입력 안 함";
@@ -550,10 +549,6 @@ planList.addEventListener("click", (event) => {
 
 document.querySelector("#dialog-close").addEventListener("click", () => planDialog.close());
 document.querySelector("#dialog-done").addEventListener("click", () => planDialog.close());
-planDialog.addEventListener("close", () => {
-  dialogOpener?.focus();
-  dialogOpener = null;
-});
 
 const themeButton = document.querySelector("#theme-button");
 themeButton.addEventListener("click", () => {
