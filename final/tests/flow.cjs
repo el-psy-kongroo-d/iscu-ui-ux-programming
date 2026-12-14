@@ -187,3 +187,25 @@ test('상세 닫기 직후 이동한 초점이 늦은 close 이벤트에 끌려�
   });
   assert.ok(destination, '상세를 닫고 다음 링크로 이동한 사용자의 초점을 유지해야 합니다.');
 });
+
+test('첫 화면에 대상과 과업이 보이고 모바일 터치로 저장·조회할 수 있다', async t => {
+  const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ko-KR'});
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await page.goto(url, {waitUntil:'domcontentloaded'});
+  const hero = page.locator('.hero');
+  assert.match(await hero.innerText(), /학생|초보 개발자/, '첫 화면에는 대상 사용자가 드러나야 합니다.');
+  await hero.locator('a[href="#planner"]').tap();
+  const title = page.locator('#presentation-title');
+  await title.tap(); await title.fill('터치로 만든 학습 계획');
+  await page.locator('#info-next').tap();
+  await page.locator('label:has(input[name="duration"][value="15"])').tap();
+  await page.locator('#option-next').tap();
+  await page.locator('#save-plan').tap();
+  await page.locator('#open-saved-plan').tap();
+  assert.equal(await page.locator('#dialog-title').innerText(),'터치로 만든 학습 계획');
+  assert.equal(await page.locator('#dialog-duration').innerText(),'15분');
+  await page.locator('#dialog-done').tap();
+  await page.locator('.complete-actions a').tap();
+  assert.equal(await page.locator('.plan-title').innerText(),'터치로 만든 학습 계획');
+});
